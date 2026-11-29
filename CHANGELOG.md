@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v1.26.1...v2.0.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* update order service types and include order service proto ([#87](https://github.com/p2p-energy-trading-platform/protobuf/issues/87))
+
+### Features
+
+* update order service types and include order service proto ([#87](https://github.com/p2p-energy-trading-platform/protobuf/issues/87)) ([724fd06](https://github.com/p2p-energy-trading-platform/protobuf/commit/724fd06bed9a103be14e875d7e2bb0a869b341a7))
+
 ## [1.26.1](https://github.com/p2p-energy-trading-platform/protobuf/compare/v1.26.0...v1.26.1) (2026-11-21)
 
 
