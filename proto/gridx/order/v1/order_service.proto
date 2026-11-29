@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package gridx.order.v1;
+
+import "google/protobuf/timestamp.proto";
+import "gridx/order/v1/order_events.proto";
+
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1";
+
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse);
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+}
+
+message CreateOrderRequest {
+  string idempotency_key = 1;
+  Side side = 2;
+  OrderType order_type = 3;
+  int64 price_per_kwh = 4;
+  int64 quantity_wh = 5;
+  google.protobuf.Timestamp delivery_slot_start = 6;
+  // If omitted, defaults to 30 minutes after delivery_slot_start.
+  google.protobuf.Timestamp delivery_slot_end = 7;
+}
+
+enum OrderLifecycleStatus {
+  ORDER_LIFECYCLE_STATUS_UNSPECIFIED = 0;
+  ORDER_LIFECYCLE_STATUS_PENDING = 1;
+  ORDER_LIFECYCLE_STATUS_OPEN = 2;
+  ORDER_LIFECYCLE_STATUS_PARTIALLY_FILLED = 3;
+  ORDER_LIFECYCLE_STATUS_CANCEL_PENDING = 4;
+  ORDER_LIFECYCLE_STATUS_FILLED = 5;
+  ORDER_LIFECYCLE_STATUS_CANCELLED = 6;
+  ORDER_LIFECYCLE_STATUS_EXPIRED = 7;
+  ORDER_LIFECYCLE_STATUS_REJECTED = 8;
+}
+
+message Order {
+  string order_id = 1; // UUID
+  Side side = 2;
+  OrderType order_type = 3;
+  int64 price_per_kwh = 4;
+  int64 quantity_wh = 5;
+  int64 remaining_quantity_wh = 6;
+  int64 filled_quantity_wh = 7;
+  OrderLifecycleStatus status = 8;
+  string status_reason = 9;
+  string grid_id = 10;
+  google.protobuf.Timestamp delivery_slot_start = 11;
+  google.protobuf.Timestamp delivery_slot_end = 12;
+  google.protobuf.Timestamp expires_at = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message CreateOrderResponse {
+  Order order = 1;
+  bool replayed = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1; // UUID
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}
+
+message ListOrdersRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListOrdersResponse {
+  // Sorted by created_at descending, then order_id descending.
+  repeated Order orders = 1;
+  string next_page_token = 2;
+}
+
+message CancelOrderRequest {
+  string order_id = 1; // UUID
+}
+
+message CancelOrderResponse {
+  Order order = 1;
+}
