@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package gridx.order.v1;
+
+import "google/protobuf/timestamp.proto";
+import "gridx/order/v1/order_events.proto";
+
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1";
+
+message RecoveryRequested {
+  string request_id = 1;
+  string engine_instance_id = 2;
+  google.protobuf.Timestamp requested_at = 3;
+}
+
+message RecoveredOrder {
+  string order_id = 1; // UUID
+  string user_id = 2;
+  string grid_id = 3;
+  Side side = 4;
+  OrderType order_type = 5;
+  int64 price = 6;
+  int64 quantity = 7; // Wh
+  int64 remaining_quantity = 8; // Wh
+  google.protobuf.Timestamp delivery_slot_start = 9;
+  google.protobuf.Timestamp expires_at = 10;
+  OrderStatus status = 11; // Engine-visible status
+  uint64 last_order_seq = 12;
+  google.protobuf.Timestamp created_at = 13;
+}
+
+message RecoverySnapshotChunk {
+  string request_id = 1;
+  uint32 chunk_index = 2;
+  repeated RecoveredOrder orders = 3; // Up to 500
+}
+
+message RecoverySnapshotComplete {
+  string request_id = 1;
+  uint32 chunk_count = 2;
+  uint64 order_count = 3;
+  google.protobuf.Timestamp snapshot_at = 4;
+}
+
+message RecoveryUnavailable {
+  string request_id = 1;
+  RecoveryUnavailableReason reason = 2;
+  string detail = 3;
+}
+
+enum RecoveryUnavailableReason {
+  RECOVERY_UNAVAILABLE_REASON_UNSPECIFIED = 0;
+  RECOVERY_UNAVAILABLE_REASON_UPDATES_LAG = 1;
+  RECOVERY_UNAVAILABLE_REASON_UNRECONCILED_ORDERS = 2;
+  RECOVERY_UNAVAILABLE_REASON_DATABASE_UNAVAILABLE = 3;
+  RECOVERY_UNAVAILABLE_REASON_INTERNAL = 4;
+}
