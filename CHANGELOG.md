@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.0.0...v2.0.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* bump go sdk chain edit in test proto ([#89](https://github.com/p2p-energy-trading-platform/protobuf/issues/89)) ([8a37ad7](https://github.com/p2p-energy-trading-platform/protobuf/commit/8a37ad784f4c45179d1d344416d07640bb09b777))
+
 ## [2.0.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v1.26.1...v2.0.0) (2026-11-29)
 
 
