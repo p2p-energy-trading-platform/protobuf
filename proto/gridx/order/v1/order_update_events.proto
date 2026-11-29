@@ -14,14 +14,26 @@ enum OrderUpdateType {
   ORDER_UPDATE_TYPE_FILLED = 3;
   ORDER_UPDATE_TYPE_CANCELLED = 4;
   ORDER_UPDATE_TYPE_EXPIRED = 5;
+  ORDER_UPDATE_TYPE_REJECTED = 6;
+}
+
+enum OrderUpdateReason {
+  ORDER_UPDATE_REASON_UNSPECIFIED = 0;
+  ORDER_UPDATE_REASON_USER_REQUEST = 1;
+  ORDER_UPDATE_REASON_NO_LIQUIDITY = 2;
+  ORDER_UPDATE_REASON_IOC_REMAINDER = 3;
+  ORDER_UPDATE_REASON_SLOT_ENDED = 4;
+  ORDER_UPDATE_REASON_ORDER_EXPIRED = 5;
+  ORDER_UPDATE_REASON_INVALID_ORDER = 6;
+  ORDER_UPDATE_REASON_UNKNOWN_ORDER = 7;
 }
 
 message OrderUpdated {
+  reserved 3;
+
   string event_id = 1;
 
   OrderUpdateType event_type = 2;
-
-  uint64 order_id = 3;
 
   OrderStatus status = 4;
 
@@ -32,4 +44,8 @@ message OrderUpdated {
   string user_id = 7;
 
   int64 original_quantity = 8;
+
+  uint64 order_seq = 9;
+  OrderUpdateReason reason = 10;
+  string order_id = 11;
 }
