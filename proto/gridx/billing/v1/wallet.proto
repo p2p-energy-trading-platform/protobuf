@@ -153,15 +153,33 @@ message ListWithdrawalsResponse {
 message ListTransactionsRequest {
   int32 page_size = 1;
   string page_token = 2;
+  // Only transactions of this type: DEPOSIT, WITHDRAWAL, TRADE_SETTLEMENT or
+  // ADJUSTMENT. Empty returns every type.
+  string type = 3;
 }
 
+enum TransactionStatus {
+  TRANSACTION_STATUS_UNSPECIFIED = 0;
+  // A deposit waiting for payment, or a withdrawal waiting to be paid out. It
+  // has no ledger entry yet, so entry_id, journal_id and balance_after are unset.
+  TRANSACTION_STATUS_PENDING = 1;
+  // Recorded in the ledger.
+  TRANSACTION_STATUS_COMPLETED = 2;
+}
+
+// One entry in the wallet's history. ListTransactions returns them newest first.
 message TransactionItem {
   int64 entry_id = 1;
   string journal_id = 2;
   string type = 3; // DEPOSIT | WITHDRAWAL | TRADE_SETTLEMENT | ADJUSTMENT
+  // Signed: positive into the wallet, negative out of it.
   int64 amount = 4;
+  // The wallet total after this entry. Only set when COMPLETED.
   int64 balance_after = 5;
   google.protobuf.Timestamp created_at = 6;
+  TransactionStatus status = 7;
+  // What the transaction is for: the deposit, withdrawal or trade id.
+  string reference_id = 8;
 }
 
 message ListTransactionsResponse {
