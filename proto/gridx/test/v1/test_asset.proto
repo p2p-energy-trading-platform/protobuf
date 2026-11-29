@@ -18,3 +18,7 @@ message TestAsset {
   int32 test_price = 4;
   string fix_bump = 5;
 }
+
+message TestAssetExtra {
+  string name = 1;
+}
