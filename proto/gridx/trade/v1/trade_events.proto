@@ -8,26 +8,20 @@ option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/tra
 
 message TradeExecuted {
   // Former uint64 buyer_id / seller_id, replaced by UUID user IDs (fields 14, 15).
-  reserved 5, 6;
+  reserved 3, 4, 5, 6, 7, 8;
   reserved "buyer_id", "seller_id";
 
   string event_id = 1;
 
   uint64 trade_id = 2;
 
-  uint64 buy_order_id = 3;
-  uint64 sell_order_id = 4;
-
   string buyer_user_id = 14;
   string seller_user_id = 15;
 
-  uint32 buyer_grid_zone_id = 7;
-  uint32 seller_grid_zone_id = 8;
-
-  // Energy price paid to the seller, in micro-AED per kWh (1 AED = 1,000,000 micro-AED).
+  // Energy price paid to the seller
   int64 execution_price = 9;
 
-  // Grid transfer fee charged to the buyer, in micro-AED per kWh (1 AED = 1,000,000 micro-AED).
+  // Grid transfer fee charged to the buyer
   int64 grid_fee_per_kwh = 10;
 
   // Traded energy, in Wh (1 kWh = 1,000 Wh).
@@ -36,4 +30,9 @@ message TradeExecuted {
   uint32 grid_rule_version = 12;
 
   google.protobuf.Timestamp executed_at = 13;
+
+  string buyer_grid_id = 16;
+  string seller_grid_id = 17;
+  string buy_order_id = 18; // UUID
+  string sell_order_id = 19; // UUID
 }
