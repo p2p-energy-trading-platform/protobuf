@@ -5,7 +5,7 @@ package gridx.order.v1;
 import "google/protobuf/timestamp.proto";
 import "gridx/order/v1/order_events.proto";
 
-option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1";
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/order/v1;orderv1";
 
 message RecoveryRequested {
   string request_id = 1;

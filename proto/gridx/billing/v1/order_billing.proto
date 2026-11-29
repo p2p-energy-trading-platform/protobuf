@@ -4,7 +4,7 @@ package gridx.billing.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/billing/v1;billingv1";
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1";
 
 // OrderBillingService is called by the Order Management Service only. Billing
 // computes all money from quantity and price, so OMS cannot drift from billing's
