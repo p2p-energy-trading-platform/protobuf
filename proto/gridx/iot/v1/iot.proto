@@ -5,7 +5,7 @@ package gridx.iot.v1;
 import "google/protobuf/duration.proto";
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/iot/v1;iotv1";
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/iot/v1;iotv1";
 
 // IotService exposes read access to houses, their assets and their metered
 // energy data. Every house-scoped request accepts an optional owner_user_id:

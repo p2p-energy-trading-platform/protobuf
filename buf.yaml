@@ -15,3 +15,4 @@ breaking:
     - FILE
   except:
     - FIELD_NO_DELETE
+    - FILE_SAME_GO_PACKAGE
