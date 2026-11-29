@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.0.2...v2.1.0) (2026-11-29)
+
+
+### Features
+
+* **billing:** add type filter, status and reference to ListTransactions ([#91](https://github.com/p2p-energy-trading-platform/protobuf/issues/91)) ([c3485c4](https://github.com/p2p-energy-trading-platform/protobuf/commit/c3485c4948f329d4b2e8d2197e3cca2b1644a42b))
+
 ## [2.0.2](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.0.1...v2.0.2) (2026-11-29)
 
 
