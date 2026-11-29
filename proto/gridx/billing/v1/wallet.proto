@@ -4,7 +4,7 @@ package gridx.billing.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/p2p-energy-trading-platform/go-sdk/gen/gridx/billing/v1;billingv1";
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1";
 
 // WalletService is called by the API Gateway only. The gateway authenticates the
 // user and passes their id in the x-gridx-user-id metadata, so requests carry no
