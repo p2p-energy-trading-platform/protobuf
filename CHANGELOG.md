@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.1.0...v2.2.0) (2026-11-30)
+
+
+### Features
+
+* convert trade id to string (uuid) ([#95](https://github.com/p2p-energy-trading-platform/protobuf/issues/95)) ([05d30d0](https://github.com/p2p-energy-trading-platform/protobuf/commit/05d30d04e906eeb81c9572025cdf47c9be5c44dd))
+
 ## [2.1.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.0.2...v2.1.0) (2026-11-29)
 
 
