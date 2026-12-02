@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.2.0...v2.3.0) (2026-12-02)
+
+
+### Features
+
+* **notification:** add notification service proto ([#97](https://github.com/p2p-energy-trading-platform/protobuf/issues/97)) ([5983393](https://github.com/p2p-energy-trading-platform/protobuf/commit/59833936632b0a0a213665136dade4723b99a43a))
+
 ## [2.2.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.1.0...v2.2.0) (2026-11-30)
 
 
