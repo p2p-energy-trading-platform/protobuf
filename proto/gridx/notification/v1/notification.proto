@@ -1,0 +1,156 @@
+syntax = "proto3";
+
+package gridx.notification.v1;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/notification/v1;notificationv1";
+
+service NotificationService {
+  rpc ListNotifications(ListNotificationsRequest) returns (ListNotificationsResponse);
+  rpc GetUnreadCount(GetUnreadCountRequest) returns (GetUnreadCountResponse);
+  rpc MarkAsRead(MarkAsReadRequest) returns (MarkAsReadResponse);
+  rpc MarkAllAsRead(MarkAllAsReadRequest) returns (MarkAllAsReadResponse);
+  rpc ArchiveNotification(ArchiveNotificationRequest) returns (ArchiveNotificationResponse);
+
+  rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
+  rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
+  rpc UnsubscribeByToken(UnsubscribeByTokenRequest) returns (UnsubscribeByTokenResponse);
+
+  rpc RegisterPushToken(RegisterPushTokenRequest) returns (RegisterPushTokenResponse);
+  rpc UnregisterPushToken(UnregisterPushTokenRequest) returns (UnregisterPushTokenResponse);
+}
+
+enum Channel {
+  CHANNEL_UNSPECIFIED = 0;
+  CHANNEL_IN_APP = 1;
+  CHANNEL_EMAIL = 2;
+  CHANNEL_PUSH = 3;
+}
+
+enum Platform {
+  PLATFORM_UNSPECIFIED = 0;
+  PLATFORM_IOS = 1;
+  PLATFORM_ANDROID = 2;
+}
+
+message Notification {
+  string id = 1;
+  string type = 2; // "trade.sold"
+  string category = 3; // "trading"
+  string title = 4;
+  string body = 5;
+  string action_url = 6; // "/trades/123" or "gridx://trades/123"
+  google.protobuf.Struct data = 7;
+  google.protobuf.Timestamp occurred_at = 8;
+  google.protobuf.Timestamp read_at = 9; // empty if unread
+}
+
+message ListNotificationsRequest {
+  uint32 limit = 1;
+  string cursor = 2; // empty for the first page
+  bool unread_only = 3;
+  string category = 4; // empty for all
+}
+
+message ListNotificationsResponse {
+  repeated Notification notifications = 1;
+  string next_cursor = 2; // empty on the last page
+}
+
+message GetUnreadCountRequest {}
+
+message GetUnreadCountResponse {
+  uint32 count = 1;
+}
+
+message MarkAsReadRequest {
+  repeated string notification_ids = 1;
+}
+
+message MarkAsReadResponse {
+  uint32 unread_count = 1;
+}
+
+message MarkAllAsReadRequest {
+  google.protobuf.Timestamp up_to = 1;
+}
+
+message MarkAllAsReadResponse {
+  uint32 unread_count = 1;
+}
+
+message ArchiveNotificationRequest {
+  string notification_id = 1;
+}
+
+message ArchiveNotificationResponse {}
+
+message CategoryPreference {
+  string category = 1;
+  Channel channel = 2;
+  bool enabled = 3;
+  bool locked = 4; // true for security, cannot be turned off
+}
+
+message Preferences {
+  repeated CategoryPreference preferences = 1;
+  string locale = 2; // "en"
+  string time_zone = 3; // "Asia/Colombo"
+  string quiet_hours_from = 4; // "22:00", empty if off
+  string quiet_hours_to = 5; // "07:00"
+}
+
+message GetPreferencesRequest {}
+
+message GetPreferencesResponse {
+  Preferences preferences = 1;
+}
+
+message UpdatePreferencesRequest {
+  repeated CategoryPreference preferences = 1;
+  optional string locale = 2;
+  optional string time_zone = 3;
+  optional string quiet_hours_from = 4;
+  optional string quiet_hours_to = 5;
+}
+
+message UpdatePreferencesResponse {
+  Preferences preferences = 1;
+}
+
+message UnsubscribeByTokenRequest {
+  string token = 1;
+}
+
+message UnsubscribeByTokenResponse {
+  string category = 1;
+}
+
+message RegisterPushTokenRequest {
+  string installation_id = 1;
+  string expo_token = 2;
+  Platform platform = 3;
+  string app_version = 4;
+  string device_name = 5;
+}
+
+message RegisterPushTokenResponse {}
+
+message UnregisterPushTokenRequest {}
+
+message UnregisterPushTokenResponse {}
+
+// Sent to the user's real-time channel (user.self) and serialised to JSON by
+// the API Gateway. Clients drop events with an event_id they have already seen.
+message RealtimeUserEvent {
+  string event_id = 1;
+  uint32 schema_version = 2;
+  string type = 3; // "notification.created", "notification.read" or "notification.all_read"
+  string user_id = 4;
+  google.protobuf.Timestamp occurred_at = 5;
+  Notification notification = 6; // set for notification.created
+  uint32 unread_count = 7;
+  repeated string notification_ids = 8; // set for notification.read
+}
