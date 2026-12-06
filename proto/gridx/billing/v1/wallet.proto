@@ -23,6 +23,14 @@ service WalletService {
   rpc RequestWithdrawal(RequestWithdrawalRequest) returns (RequestWithdrawalResponse);
   rpc CancelWithdrawal(CancelWithdrawalRequest) returns (CancelWithdrawalResponse);
   rpc ListWithdrawals(ListWithdrawalsRequest) returns (ListWithdrawalsResponse);
+
+  // Saved cards. Card details stay with Stripe; billing keeps only the Stripe
+  // customer id of the wallet.
+  rpc ListPaymentMethods(ListPaymentMethodsRequest) returns (ListPaymentMethodsResponse);
+  // Returns a Stripe-hosted page where the user enters a card to save.
+  rpc CreateCardSetupSession(CreateCardSetupSessionRequest) returns (CreateCardSetupSessionResponse);
+  rpc RemovePaymentMethod(RemovePaymentMethodRequest) returns (RemovePaymentMethodResponse);
+  rpc SetDefaultPaymentMethod(SetDefaultPaymentMethodRequest) returns (SetDefaultPaymentMethodResponse);
 }
 
 enum WalletStatus {
@@ -86,6 +94,10 @@ message CreateDepositIntentRequest {
   int64 amount = 2;
   string success_url = 3;
   string cancel_url = 4;
+  // Optional. Charges this saved card at once instead of opening Stripe
+  // Checkout. If the bank asks for 3-D Secure, the deposit's checkout_url is the
+  // bank's page; the user comes back to success_url either way.
+  string payment_method_id = 5;
 }
 
 message CreateDepositIntentResponse {
@@ -186,3 +198,40 @@ message ListTransactionsResponse {
   repeated TransactionItem transactions = 1;
   string next_page_token = 2;
 }
+
+message PaymentMethod {
+  string payment_method_id = 1;
+  // For example "visa", "mastercard", "amex".
+  string brand = 2;
+  string last4 = 3;
+  int32 exp_month = 4;
+  int32 exp_year = 5;
+  bool is_default = 6;
+}
+
+message ListPaymentMethodsRequest {}
+
+message ListPaymentMethodsResponse {
+  repeated PaymentMethod payment_methods = 1;
+}
+
+message CreateCardSetupSessionRequest {
+  string success_url = 1;
+  string cancel_url = 2;
+}
+
+message CreateCardSetupSessionResponse {
+  string checkout_url = 1;
+}
+
+message RemovePaymentMethodRequest {
+  string payment_method_id = 1;
+}
+
+message RemovePaymentMethodResponse {}
+
+message SetDefaultPaymentMethodRequest {
+  string payment_method_id = 1;
+}
+
+message SetDefaultPaymentMethodResponse {}
