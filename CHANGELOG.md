@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.3.0...v2.4.0) (2026-12-06)
+
+
+### Features
+
+* **billing:** add saved payment methods and one-click deposits ([#99](https://github.com/p2p-energy-trading-platform/protobuf/issues/99)) ([114bf8c](https://github.com/p2p-energy-trading-platform/protobuf/commit/114bf8cf14ca772367c576f33f7cd1d912e172ed))
+
 ## [2.3.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.2.0...v2.3.0) (2026-12-02)
 
 
