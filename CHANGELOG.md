@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.5.0...v2.5.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* pass grid cache fees ([#103](https://github.com/p2p-energy-trading-platform/protobuf/issues/103)) ([1a9bdd9](https://github.com/p2p-energy-trading-platform/protobuf/commit/1a9bdd9a1fb332c6da2c2cda8d733bc5ee0562d4))
+
 ## [2.5.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.4.0...v2.5.0) (2026-12-15)
 
 
