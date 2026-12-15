@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.4.0...v2.5.0) (2026-12-15)
+
+
+### Features
+
+* add get kyc submission rpc ([#101](https://github.com/p2p-energy-trading-platform/protobuf/issues/101)) ([4aca8bc](https://github.com/p2p-energy-trading-platform/protobuf/commit/4aca8bcbbb8e5f634768926d8fb580e197e33a51))
+
 ## [2.4.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.3.0...v2.4.0) (2026-12-06)
 
 
