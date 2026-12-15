@@ -28,6 +28,7 @@ service AuthService {
   rpc ResendOtp(ResendOtpRequest) returns (ResendOtpResponse);
   rpc SubmitKyc(SubmitKycRequest) returns (SubmitKycResponse);
   rpc ExtractKycNicOcr(ExtractKycNicOcrRequest) returns (ExtractKycNicOcrResponse);
+  rpc GetKycSubmission(GetKycSubmissionRequest) returns (GetKycSubmissionResponse);
 
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
   rpc LoginWithGoogle(LoginWithGoogleRequest) returns (LoginWithGoogleResponse);
@@ -257,6 +258,12 @@ message ExtractKycNicOcrResponse {
   string full_name = 1;
   google.type.Date date_of_birth = 2;
   string nic_number = 3;
+}
+
+message GetKycSubmissionRequest {}
+
+message GetKycSubmissionResponse {
+  KycSubmission submission = 1;
 }
 
 message LoginWithGoogleRequest {
