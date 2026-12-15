@@ -41,9 +41,9 @@ message ReserveCreditsRequest {
   string order_id = 2;
   OrderType order_type = 3;
   int64 qty_wh = 4;
-  // LIMIT: the order's limit price.
-  // MARKET: the price collar, the worst price the buyer accepts. Required, set by
-  // OMS. The matching engine must never fill the order above this price.
+  // Maximum energy price plus grid fee, in LKR minor units per kWh.
+  // Excludes the buyer platform fee.
+  // LIMIT uses the order limit. MARKET uses the price collar.
   int64 max_price_per_kwh = 5;
   // Optional safety-net expiry.
   google.protobuf.Timestamp expires_at = 6;
@@ -74,21 +74,28 @@ message SettleTradeRequest {
   string buyer_user_id = 4;
   string seller_user_id = 5;
   int64 qty_wh = 6;
-  // Execution price. Must not exceed the buy order's reserved maximum price.
+  // Seller's executed energy price in LKR minor units per kWh.
+  // Excludes the grid fee and platform fees.
   int64 price_per_kwh = 7;
   // True on the buy order's last fill: whatever is left of its reservation is
   // returned to the buyer in the same transaction.
   bool buy_order_final = 8;
   // Picks the seller's fee rate: the one in effect at this time.
   google.protobuf.Timestamp executed_at = 9;
+  // Grid transfer rate applied by the Matching Engine at execution,
+  // in LKR minor units per kWh. Zero is valid.
+  int64 grid_fee_per_kwh = 10;
 }
 
 message SettleTradeResponse {
   string settlement_id = 1;
+  // Gross energy value before platform fees, excluding the grid fee.
   int64 trade_value = 2;
   int64 buyer_fee = 3;
   int64 seller_fee = 4;
   int64 buyer_released_remainder = 5;
   // True when this trade was already settled, and these are the original amounts.
   bool already_settled = 6;
+  // Grid fee charged for this fill in LKR minor units.
+  int64 grid_fee_amount = 7;
 }
