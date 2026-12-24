@@ -34,4 +34,6 @@ message TradeExecuted {
   string buy_order_id = 18; // UUID
   string sell_order_id = 19; // UUID
   string trade_id = 20; // UUID
+
+  google.protobuf.Timestamp delivery_slot_start = 21;
 }
