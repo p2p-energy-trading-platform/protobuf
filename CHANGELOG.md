@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.5.1...v2.6.0) (2026-12-24)
+
+
+### Features
+
+* market proto rpc contracts ([#105](https://github.com/p2p-energy-trading-platform/protobuf/issues/105)) ([bedeff5](https://github.com/p2p-energy-trading-platform/protobuf/commit/bedeff57526fcdfb58b2fb67c4b0824d5db3bc7c))
+
 ## [2.5.1](https://github.com/p2p-energy-trading-platform/protobuf/compare/v2.5.0...v2.5.1) (2026-12-15)
 
 
