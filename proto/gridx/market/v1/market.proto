@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package gridx.market.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/market/v1;marketv1";
+
+message Candle {
+  string interval = 1;
+  google.protobuf.Timestamp open_time = 2;
+  google.protobuf.Timestamp close_time = 3;
+  int64 open = 4;
+  int64 high = 5;
+  int64 low = 6;
+  int64 close = 7;
+  int64 volume_wh = 8;
+  int64 trade_count = 9;
+  bool is_closed = 10;
+  int64 revision = 11;
+}
+
+message ListCandlesRequest {
+  string interval = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+  optional int32 limit = 4;
+}
+
+message ListCandlesResponse {
+  repeated Candle candles = 1;
+  google.protobuf.Timestamp next_to = 2;
+}
+
+service MarketService {
+  rpc ListCandles(ListCandlesRequest) returns (ListCandlesResponse);
+}
